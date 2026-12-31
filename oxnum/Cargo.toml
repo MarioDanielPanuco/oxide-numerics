@@ -1,0 +1,11 @@
+[package]
+name = "oxnum"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+oxnum-real = { path = "../oxnum-real" }
+cuda-device = { workspace = true }
+cuda-host = { workspace = true }
+cuda-core = { workspace = true }

@@ -1,0 +1,247 @@
+.version 8.7
+.target sm_120a
+.address_size 64
+.visible .entry axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3(
+.param .f64 axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_0,
+.param .u64 .ptr .align 8 axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_1,
+.param .u64 axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_2,
+.param .u64 .ptr .align 1 axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_3,
+.param .u64 axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_4
+)
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<8>;
+.reg .b64 	%rd<20>;
+ld.param.b64 	%rd, [axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_3];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_1];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+ld.param.b64 	%rd, [axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_4];
+mov.u32 	%r, %ntid.x;
+mov.u32 	%r, %tid.x;
+mul.wide.u32 	%rd, %r, %r;
+cvt.u64.u32 	%rd, %r;
+add.s64 	%rd, %rd, %rd;
+mov.u32 	%r, %ntid.y;
+mov.u32 	%r, %nctaid.y;
+setp.eq.b32 	%p, %r, 1;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+mov.u32 	%r, %ntid.z;
+setp.eq.b32 	%p, %r, 1;
+mov.u32 	%r, %nctaid.z;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+and.pred 	%p, %p, %p;
+not.pred 	%p, %p;
+selp.b64 	%rd, %rd, -1, %p;
+setp.ge.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+mov.b64 	%rd, 0;
+cvta.to.global.u64 	%rd, %rd;
+setp.eq.b64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_2];
+setp.ge.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [axpy_TID_3fc06621bd6818d242ab6ebb348aa2e3_param_0];
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+ld.global.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+st.global.b64 	[%rd], %rd;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+ret;
+}
+.visible .entry axpy_TID_f4f35e72a208196f784432629df34d58(
+.param .f32 axpy_TID_f4f35e72a208196f784432629df34d58_param_0,
+.param .u64 .ptr .align 4 axpy_TID_f4f35e72a208196f784432629df34d58_param_1,
+.param .u64 axpy_TID_f4f35e72a208196f784432629df34d58_param_2,
+.param .u64 .ptr .align 1 axpy_TID_f4f35e72a208196f784432629df34d58_param_3,
+.param .u64 axpy_TID_f4f35e72a208196f784432629df34d58_param_4
+)
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<12>;
+.reg .b64 	%rd<16>;
+ld.param.b64 	%rd, [axpy_TID_f4f35e72a208196f784432629df34d58_param_3];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [axpy_TID_f4f35e72a208196f784432629df34d58_param_1];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+ld.param.b64 	%rd, [axpy_TID_f4f35e72a208196f784432629df34d58_param_4];
+mov.u32 	%r, %ntid.x;
+mov.u32 	%r, %tid.x;
+mul.wide.u32 	%rd, %r, %r;
+cvt.u64.u32 	%rd, %r;
+add.s64 	%rd, %rd, %rd;
+mov.u32 	%r, %ntid.y;
+mov.u32 	%r, %nctaid.y;
+setp.eq.b32 	%p, %r, 1;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+mov.u32 	%r, %ntid.z;
+setp.eq.b32 	%p, %r, 1;
+mov.u32 	%r, %nctaid.z;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+and.pred 	%p, %p, %p;
+not.pred 	%p, %p;
+selp.b64 	%rd, %rd, -1, %p;
+setp.ge.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+mov.b64 	%rd, 0;
+cvta.to.global.u64 	%rd, %rd;
+setp.eq.b64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [axpy_TID_f4f35e72a208196f784432629df34d58_param_2];
+setp.ge.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b32 	%r, [axpy_TID_f4f35e72a208196f784432629df34d58_param_0];
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+ld.global.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+st.global.b32 	[%rd], %r;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+ret;
+}
+.visible .entry copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f(
+.param .u64 .ptr .align 8 copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_0,
+.param .u64 copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_1,
+.param .u64 .ptr .align 1 copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_2,
+.param .u64 copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_3
+)
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<8>;
+.reg .b64 	%rd<17>;
+ld.param.b64 	%rd, [copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_0];
+ld.param.b64 	%rd, [copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_2];
+cvta.to.global.u64 	%rd, %rd;
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_3];
+mov.u32 	%r, %ctaid.x;
+mov.u32 	%r, %ntid.x;
+mov.u32 	%r, %tid.x;
+mul.wide.u32 	%rd, %r, %r;
+cvt.u64.u32 	%rd, %r;
+add.s64 	%rd, %rd, %rd;
+mov.u32 	%r, %ntid.y;
+mov.u32 	%r, %nctaid.y;
+setp.eq.b32 	%p, %r, 1;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+mov.u32 	%r, %ntid.z;
+setp.eq.b32 	%p, %r, 1;
+mov.u32 	%r, %nctaid.z;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+and.pred 	%p, %p, %p;
+not.pred 	%p, %p;
+selp.b64 	%rd, %rd, -1, %p;
+setp.ge.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+mov.b64 	%rd, 0;
+cvta.to.global.u64 	%rd, %rd;
+setp.eq.b64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [copy_TID_6bc8b1ae90f394206fd5d246d8f6f54f_param_1];
+setp.ge.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+st.global.b64 	[%rd], %rd;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+ret;
+}
+.visible .entry copy_TID_f400e0671c254a85fea60f8f618b7ca9(
+.param .u64 .ptr .align 4 copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_0,
+.param .u64 copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_1,
+.param .u64 .ptr .align 1 copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_2,
+.param .u64 copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_3
+)
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<9>;
+.reg .b64 	%rd<16>;
+ld.param.b64 	%rd, [copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_0];
+ld.param.b64 	%rd, [copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_2];
+cvta.to.global.u64 	%rd, %rd;
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_3];
+mov.u32 	%r, %ctaid.x;
+mov.u32 	%r, %ntid.x;
+mov.u32 	%r, %tid.x;
+mul.wide.u32 	%rd, %r, %r;
+cvt.u64.u32 	%rd, %r;
+add.s64 	%rd, %rd, %rd;
+mov.u32 	%r, %ntid.y;
+mov.u32 	%r, %nctaid.y;
+setp.eq.b32 	%p, %r, 1;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+mov.u32 	%r, %ntid.z;
+setp.eq.b32 	%p, %r, 1;
+mov.u32 	%r, %nctaid.z;
+setp.eq.b32 	%p, %r, 1;
+and.pred 	%p, %p, %p;
+and.pred 	%p, %p, %p;
+not.pred 	%p, %p;
+selp.b64 	%rd, %rd, -1, %p;
+setp.ge.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+mov.b64 	%rd, 0;
+cvta.to.global.u64 	%rd, %rd;
+setp.eq.b64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [copy_TID_f400e0671c254a85fea60f8f618b7ca9_param_1];
+setp.ge.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+st.global.b32 	[%rd], %r;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+ret;
+}

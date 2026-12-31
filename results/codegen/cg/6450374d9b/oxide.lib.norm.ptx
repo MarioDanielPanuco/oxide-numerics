@@ -1,0 +1,1677 @@
+.version 8.7
+.target sm_120a
+.address_size 64
+.visible .shared .align 4 .b8 __shared_mem_45c7202abc94dbd3_eeebc49a69821433[32];
+.visible .shared .align 4 .b8 __shared_mem_45c7202abc94dbd3_c53487b5c420c076[32];
+.visible .shared .align 8 .b8 __shared_mem_45c7202abc94dbd3_718c9fdd7eb91b55[64];
+.visible .shared .align 8 .b8 __shared_mem_45c7202abc94dbd3_a8cda4b2c5b6bcb4[64];
+.visible .shared .align 4 .b8 __shared_mem_45c7202abc94dbd3_796f1c56f7dfeeaa[32];
+.visible .shared .align 8 .b8 __shared_mem_45c7202abc94dbd3_7f931c3cc450a729[64];
+.visible .func  (.param .b64 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treedEB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treedEB4__param_0
+)
+{
+.reg .b32 	%r<7>;
+.reg .b64 	%rd<12>;
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treedEB4__param_0];
+mov.b32 	%r, 16;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 8;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 4;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+st.param.b64 	[func_retval0], %rd;
+ret;
+}
+.visible .func  (.param .b32 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treefEB4_(
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treefEB4__param_0
+)
+{
+.reg .b32 	%r<12>;
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels58cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_warp_treefEB4__param_0];
+shfl.sync.bfly.b32 	%r, %r, 16, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 8, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+add.f32 	%r, %r, %r;
+st.param.b32 	[func_retval0], %r;
+ret;
+}
+.visible .func  (.param .b64 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treedEB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treedEB4__param_0,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treedEB4__param_1
+)
+{
+.reg .pred 	%p<4>;
+.reg .b32 	%r<19>;
+.reg .b64 	%rd<19>;
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treedEB4__param_1];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treedEB4__param_0];
+mov.u32 	%r, %tid.x;
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+mov.b32 	%r, 16;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 8;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 4;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+setp.ne.b32 	%p, %r, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+add.f64 	%rd, %rd, %rd;
+st.shared.b64 	[%r], %rd;
+$L:
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+ld.shared.b64 	%rd, [%r];
+$L:
+mov.b32 	%r, 4;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+$L:
+st.param.b64 	[func_retval0], %rd;
+ret;
+}
+.visible .func  (.param .b32 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treefEB4_(
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treefEB4__param_0,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treefEB4__param_1
+)
+{
+.reg .pred 	%p<4>;
+.reg .b32 	%r<27>;
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treefEB4__param_1];
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_block_treefEB4__param_0];
+mov.u32 	%r, %tid.x;
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+shfl.sync.bfly.b32 	%r, %r, 16, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 8, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+setp.ne.b32 	%p, %r, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+add.f32 	%r, %r, %r;
+st.shared.b32 	[%r], %r;
+$L:
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+ld.shared.b32 	%r, [%r];
+$L:
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+add.f32 	%r, %r, %r;
+$L:
+st.param.b32 	[func_retval0], %r;
+ret;
+}
+.visible .func  (.param .b64 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_0,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_1,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_2,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_3,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_4
+)
+{
+.reg .pred 	%p<10>;
+.reg .b32 	%r<2>;
+.reg .b64 	%rd<66>;
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_3];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_2];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_1];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_0];
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb0_EB4__param_4];
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, 7;
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, 0d0000000000000000;
+ld.b64 	%rd, [%rd+8];
+ld.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+16];
+ld.b64 	%rd, [%rd+16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+24];
+ld.b64 	%rd, [%rd+24];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+32];
+ld.b64 	%rd, [%rd+32];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+40];
+ld.b64 	%rd, [%rd+40];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+48];
+ld.b64 	%rd, [%rd+48];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+56];
+ld.b64 	%rd, [%rd+56];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+bra.uni 	$L;
+$L:
+setp.le.u64 	%p, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 6;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+$L:
+.pragma "nounroll";
+ld.b64 	%rd, [%rd];
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.b64 	%rd, [%rd+-16];
+ld.b64 	%rd, [%rd+-16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+-8];
+ld.b64 	%rd, [%rd+-8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+8];
+ld.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 32;
+add.s64 	%rd, %rd, 32;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.param.b64 	[func_retval0], %rd;
+ret;
+$L:
+trap;
+$L:
+trap;
+$L:
+trap;
+}
+.visible .func  (.param .b64 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_0,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_1,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_2,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_3,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_4
+)
+{
+.reg .pred 	%p<8>;
+.reg .b32 	%r<2>;
+.reg .b64 	%rd<61>;
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_2];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_1];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_0];
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_4];
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, 0d0000000000000000;
+ld.b64 	%rd, [%rd+8];
+ld.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+16];
+ld.b64 	%rd, [%rd+16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+24];
+ld.b64 	%rd, [%rd+24];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+32];
+ld.b64 	%rd, [%rd+32];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+40];
+ld.b64 	%rd, [%rd+40];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+48];
+ld.b64 	%rd, [%rd+48];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+56];
+ld.b64 	%rd, [%rd+56];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+bra.uni 	$L;
+$L:
+setp.ge.u64 	%p, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotdKb1_EB4__param_3];
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 6;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+$L:
+.pragma "nounroll";
+ld.b64 	%rd, [%rd];
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.b64 	%rd, [%rd+-16];
+ld.b64 	%rd, [%rd+-16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+-8];
+ld.b64 	%rd, [%rd+-8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd];
+ld.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.b64 	%rd, [%rd+8];
+ld.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 32;
+add.s64 	%rd, %rd, 32;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.param.b64 	[func_retval0], %rd;
+ret;
+$L:
+trap;
+}
+.visible .func  (.param .b32 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_0,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_1,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_2,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_3,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_4
+)
+{
+.reg .pred 	%p<10>;
+.reg .b32 	%r<39>;
+.reg .b64 	%rd<29>;
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_3];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_2];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_1];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_0];
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb0_EB4__param_4];
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, 7;
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+ld.b32 	%r, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, 0f00000000;
+ld.b32 	%r, [%rd+4];
+ld.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+8];
+ld.b32 	%r, [%rd+8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+12];
+ld.b32 	%r, [%rd+12];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+16];
+ld.b32 	%r, [%rd+16];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+20];
+ld.b32 	%r, [%rd+20];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+24];
+ld.b32 	%r, [%rd+24];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+28];
+ld.b32 	%r, [%rd+28];
+fma.rn.f32 	%r, %r, %r, %r;
+bra.uni 	$L;
+$L:
+setp.le.u64 	%p, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 5;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+$L:
+.pragma "nounroll";
+ld.b32 	%r, [%rd];
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.b32 	%r, [%rd+-8];
+ld.b32 	%r, [%rd+-8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+-4];
+ld.b32 	%r, [%rd+-4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd];
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+4];
+ld.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, 16;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.param.b32 	[func_retval0], %r;
+ret;
+$L:
+trap;
+$L:
+trap;
+$L:
+trap;
+}
+.visible .func  (.param .b32 func_retval0) _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4_(
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_0,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_1,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_2,
+.param .b64 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_3,
+.param .b32 _RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_4
+)
+{
+.reg .pred 	%p<8>;
+.reg .b32 	%r<39>;
+.reg .b64 	%rd<24>;
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_2];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_1];
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_0];
+ld.param.b32 	%r, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_4];
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+ld.b32 	%r, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, 0f00000000;
+ld.b32 	%r, [%rd+4];
+ld.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+8];
+ld.b32 	%r, [%rd+8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+12];
+ld.b32 	%r, [%rd+12];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+16];
+ld.b32 	%r, [%rd+16];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+20];
+ld.b32 	%r, [%rd+20];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+24];
+ld.b32 	%r, [%rd+24];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+28];
+ld.b32 	%r, [%rd+28];
+fma.rn.f32 	%r, %r, %r, %r;
+bra.uni 	$L;
+$L:
+setp.ge.u64 	%p, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [_RINvNtCs5ZqoGn4vfb3_5oxnum7kernels59cuda_oxide_codegen_v1_cuda_oxide_device_246e25db_thread_dotfKb1_EB4__param_3];
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 5;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+$L:
+.pragma "nounroll";
+ld.b32 	%r, [%rd];
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.b32 	%r, [%rd+-8];
+ld.b32 	%r, [%rd+-8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+-4];
+ld.b32 	%r, [%rd+-4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd];
+ld.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.b32 	%r, [%rd+4];
+ld.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, 16;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.param.b32 	[func_retval0], %r;
+ret;
+$L:
+trap;
+}
+.visible .entry dot_partials_f32(
+.param .u64 .ptr .align 4 dot_partials_f32_param_0,
+.param .u64 dot_partials_f32_param_1,
+.param .u64 .ptr .align 4 dot_partials_f32_param_2,
+.param .u64 dot_partials_f32_param_3,
+.param .u64 .ptr .align 1 dot_partials_f32_param_4,
+.param .u64 dot_partials_f32_param_5
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<15>;
+.reg .b32 	%r<66>;
+.reg .b64 	%rd<37>;
+ld.param.b64 	%rd, [dot_partials_f32_param_3];
+ld.param.b64 	%rd, [dot_partials_f32_param_1];
+ld.param.b64 	%rd, [dot_partials_f32_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_f32_param_2];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_f32_param_4];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, 7;
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, 0f00000000;
+ld.global.nc.b32 	%r, [%rd+4];
+ld.global.nc.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+8];
+ld.global.nc.b32 	%r, [%rd+8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+12];
+ld.global.nc.b32 	%r, [%rd+12];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+16];
+ld.global.nc.b32 	%r, [%rd+16];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+20];
+ld.global.nc.b32 	%r, [%rd+20];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+24];
+ld.global.nc.b32 	%r, [%rd+24];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+28];
+ld.global.nc.b32 	%r, [%rd+28];
+fma.rn.f32 	%r, %r, %r, %r;
+bra.uni 	$L;
+$L:
+setp.le.u64 	%p, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 5;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+$L:
+.pragma "nounroll";
+ld.global.nc.b32 	%r, [%rd];
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.global.nc.b32 	%r, [%rd+-8];
+ld.global.nc.b32 	%r, [%rd+-8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+-4];
+ld.global.nc.b32 	%r, [%rd+-4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd];
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+4];
+ld.global.nc.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, 16;
+setp.eq.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+trap;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+shfl.sync.bfly.b32 	%r, %r, 16, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 8, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_796f1c56f7dfeeaa;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f32 	%r, %r, %r;
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+st.shared.b32 	[%r], %r;
+$L:
+ld.param.b64 	%rd, [dot_partials_f32_param_5];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+ld.shared.b32 	%r, [%r];
+$L:
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+add.f32 	%r, %r, %r;
+$L:
+cvt.u64.u32 	%rd, %r;
+setp.ne.b32 	%p, %r, 0;
+setp.le.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+mul.wide.u32 	%rd, %r, 4;
+add.s64 	%rd, %rd, %rd;
+st.global.b32 	[%rd], %r;
+$L:
+ret;
+}
+.visible .entry dot_partials_f64(
+.param .u64 .ptr .align 8 dot_partials_f64_param_0,
+.param .u64 dot_partials_f64_param_1,
+.param .u64 .ptr .align 8 dot_partials_f64_param_2,
+.param .u64 dot_partials_f64_param_3,
+.param .u64 .ptr .align 1 dot_partials_f64_param_4,
+.param .u64 dot_partials_f64_param_5
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<15>;
+.reg .b32 	%r<22>;
+.reg .b64 	%rd<91>;
+ld.param.b64 	%rd, [dot_partials_f64_param_3];
+ld.param.b64 	%rd, [dot_partials_f64_param_1];
+ld.param.b64 	%rd, [dot_partials_f64_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_f64_param_2];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_f64_param_4];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, %rd;
+min.u64 	%rd, %rd, 7;
+setp.eq.b64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, 0d0000000000000000;
+ld.global.nc.b64 	%rd, [%rd+8];
+ld.global.nc.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+16];
+ld.global.nc.b64 	%rd, [%rd+16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+24];
+ld.global.nc.b64 	%rd, [%rd+24];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+32];
+ld.global.nc.b64 	%rd, [%rd+32];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+40];
+ld.global.nc.b64 	%rd, [%rd+40];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+48];
+ld.global.nc.b64 	%rd, [%rd+48];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+56];
+ld.global.nc.b64 	%rd, [%rd+56];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+bra.uni 	$L;
+$L:
+setp.le.u64 	%p, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 6;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+$L:
+.pragma "nounroll";
+ld.global.nc.b64 	%rd, [%rd];
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.global.nc.b64 	%rd, [%rd+-16];
+ld.global.nc.b64 	%rd, [%rd+-16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+-8];
+ld.global.nc.b64 	%rd, [%rd+-8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+8];
+ld.global.nc.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 32;
+add.s64 	%rd, %rd, 32;
+setp.eq.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+trap;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+mov.b32 	%r, 16;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 8;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 4;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_7f931c3cc450a729;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f64 	%rd, %rd, %rd;
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+st.shared.b64 	[%r], %rd;
+$L:
+ld.param.b64 	%rd, [dot_partials_f64_param_5];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+ld.shared.b64 	%rd, [%r];
+$L:
+mov.b32 	%r, 4;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+$L:
+cvt.u64.u32 	%rd, %r;
+setp.ne.b32 	%p, %r, 0;
+setp.le.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, %rd;
+st.global.b64 	[%rd], %rd;
+$L:
+ret;
+}
+.visible .entry dot_partials_unchecked_f32(
+.param .u64 .ptr .align 4 dot_partials_unchecked_f32_param_0,
+.param .u64 dot_partials_unchecked_f32_param_1,
+.param .u64 .ptr .align 4 dot_partials_unchecked_f32_param_2,
+.param .u64 dot_partials_unchecked_f32_param_3,
+.param .u64 .ptr .align 1 dot_partials_unchecked_f32_param_4,
+.param .u64 dot_partials_unchecked_f32_param_5
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<66>;
+.reg .b64 	%rd<32>;
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_1];
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_2];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_4];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, 0f00000000;
+ld.global.nc.b32 	%r, [%rd+4];
+ld.global.nc.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+8];
+ld.global.nc.b32 	%r, [%rd+8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+12];
+ld.global.nc.b32 	%r, [%rd+12];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+16];
+ld.global.nc.b32 	%r, [%rd+16];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+20];
+ld.global.nc.b32 	%r, [%rd+20];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+24];
+ld.global.nc.b32 	%r, [%rd+24];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+28];
+ld.global.nc.b32 	%r, [%rd+28];
+fma.rn.f32 	%r, %r, %r, %r;
+bra.uni 	$L;
+$L:
+setp.ge.u64 	%p, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_3];
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 5;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+$L:
+.pragma "nounroll";
+ld.global.nc.b32 	%r, [%rd];
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, 4;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.global.nc.b32 	%r, [%rd+-8];
+ld.global.nc.b32 	%r, [%rd+-8];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+-4];
+ld.global.nc.b32 	%r, [%rd+-4];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd];
+ld.global.nc.b32 	%r, [%rd];
+fma.rn.f32 	%r, %r, %r, %r;
+ld.global.nc.b32 	%r, [%rd+4];
+ld.global.nc.b32 	%r, [%rd+4];
+fma.rn.f32 	%r, %r, %r, %r;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, 16;
+setp.eq.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+shfl.sync.bfly.b32 	%r, %r, 16, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 8, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_eeebc49a69821433;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f32 	%r, %r, %r;
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+st.shared.b32 	[%r], %r;
+$L:
+ld.param.b64 	%rd, [dot_partials_unchecked_f32_param_5];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+ld.shared.b32 	%r, [%r];
+$L:
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+add.f32 	%r, %r, %r;
+$L:
+cvt.u64.u32 	%rd, %r;
+setp.ne.b32 	%p, %r, 0;
+setp.le.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+mul.wide.u32 	%rd, %r, 4;
+add.s64 	%rd, %rd, %rd;
+st.global.b32 	[%rd], %r;
+$L:
+ret;
+}
+.visible .entry dot_partials_unchecked_f64(
+.param .u64 .ptr .align 8 dot_partials_unchecked_f64_param_0,
+.param .u64 dot_partials_unchecked_f64_param_1,
+.param .u64 .ptr .align 8 dot_partials_unchecked_f64_param_2,
+.param .u64 dot_partials_unchecked_f64_param_3,
+.param .u64 .ptr .align 1 dot_partials_unchecked_f64_param_4,
+.param .u64 dot_partials_unchecked_f64_param_5
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<14>;
+.reg .b32 	%r<22>;
+.reg .b64 	%rd<86>;
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_1];
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_2];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_4];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, 8;
+setp.gt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+add.s64 	%rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, 0d0000000000000000;
+ld.global.nc.b64 	%rd, [%rd+8];
+ld.global.nc.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+16];
+ld.global.nc.b64 	%rd, [%rd+16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+24];
+ld.global.nc.b64 	%rd, [%rd+24];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+32];
+ld.global.nc.b64 	%rd, [%rd+32];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+40];
+ld.global.nc.b64 	%rd, [%rd+40];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+48];
+ld.global.nc.b64 	%rd, [%rd+48];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+56];
+ld.global.nc.b64 	%rd, [%rd+56];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+bra.uni 	$L;
+$L:
+setp.ge.u64 	%p, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_3];
+max.u64 	%rd, %rd, %rd;
+sub.s64 	%rd, %rd, %rd;
+not.b64 	%rd, %rd;
+add.s64 	%rd, %rd, %rd;
+setp.le.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b64 	%rd, %rd, 3;
+setp.eq.b64 	%p, %rd, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+cvt.u64.u32 	%rd, %r;
+shl.b64 	%rd, %rd, 6;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+$L:
+.pragma "nounroll";
+ld.global.nc.b64 	%rd, [%rd];
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, 1;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, 8;
+add.s64 	%rd, %rd, -1;
+setp.ne.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.lt.u64 	%p, %rd, 3;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+sub.s64 	%rd, %rd, %rd;
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, 16;
+add.s64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, %rd;
+$L:
+ld.global.nc.b64 	%rd, [%rd+-16];
+ld.global.nc.b64 	%rd, [%rd+-16];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+-8];
+ld.global.nc.b64 	%rd, [%rd+-8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd];
+ld.global.nc.b64 	%rd, [%rd];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+ld.global.nc.b64 	%rd, [%rd+8];
+ld.global.nc.b64 	%rd, [%rd+8];
+fma.rn.f64 	%rd, %rd, %rd, %rd;
+add.s64 	%rd, %rd, -4;
+add.s64 	%rd, %rd, 32;
+add.s64 	%rd, %rd, 32;
+setp.eq.b64 	%p, %rd, 0;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+trap;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+mov.b32 	%r, 16;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 8;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 4;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_a8cda4b2c5b6bcb4;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f64 	%rd, %rd, %rd;
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+st.shared.b64 	[%r], %rd;
+$L:
+ld.param.b64 	%rd, [dot_partials_unchecked_f64_param_5];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+ld.shared.b64 	%rd, [%r];
+$L:
+mov.b32 	%r, 4;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+$L:
+cvt.u64.u32 	%rd, %r;
+setp.ne.b32 	%p, %r, 0;
+setp.le.u64 	%p, %rd, %rd;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+mul.wide.u32 	%rd, %r, 8;
+add.s64 	%rd, %rd, %rd;
+st.global.b64 	[%rd], %rd;
+$L:
+ret;
+}
+.visible .entry sum_partials_f32(
+.param .u64 .ptr .align 4 sum_partials_f32_param_0,
+.param .u64 sum_partials_f32_param_1,
+.param .u64 .ptr .align 1 sum_partials_f32_param_2,
+.param .u64 sum_partials_f32_param_3
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<9>;
+.reg .b32 	%r<32>;
+.reg .b64 	%rd<11>;
+ld.param.b64 	%rd, [sum_partials_f32_param_1];
+ld.param.b64 	%rd, [sum_partials_f32_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [sum_partials_f32_param_2];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+cvt.u64.u32 	%rd, %r;
+setp.le.u64 	%p, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 2;
+add.s64 	%rd, %rd, %rd;
+mov.b32 	%r, 0f00000000;
+mov.b64 	%rd, %rd;
+$L:
+ld.global.nc.b32 	%r, [%rd];
+add.f32 	%r, %r, %r;
+add.s64 	%rd, %rd, 256;
+add.s64 	%rd, %rd, 1024;
+setp.lt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+shfl.sync.bfly.b32 	%r, %r, 16, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 8, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_c53487b5c420c076;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f32 	%r, %r, %r;
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+st.shared.b32 	[%r], %r;
+$L:
+ld.param.b64 	%rd, [sum_partials_f32_param_3];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b32 	%r, 0f00000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 2;
+add.s32 	%r, %r, %r;
+ld.shared.b32 	%r, [%r];
+$L:
+shfl.sync.bfly.b32 	%r, %r, 4, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 2, 31, -1;
+add.f32 	%r, %r, %r;
+shfl.sync.bfly.b32 	%r, %r, 1, 31, -1;
+add.f32 	%r, %r, %r;
+$L:
+cvt.u32.u64 	%r, %rd;
+setp.ne.b32 	%p, %r, 0;
+setp.eq.b64 	%p, %rd, 0;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.global.b32 	[%rd], %r;
+$L:
+ret;
+}
+.visible .entry sum_partials_f64(
+.param .u64 .ptr .align 8 sum_partials_f64_param_0,
+.param .u64 sum_partials_f64_param_1,
+.param .u64 .ptr .align 1 sum_partials_f64_param_2,
+.param .u64 sum_partials_f64_param_3
+)
+.reqntid 256, 1, 1
+{
+.reg .pred 	%p<9>;
+.reg .b32 	%r<23>;
+.reg .b64 	%rd<30>;
+ld.param.b64 	%rd, [sum_partials_f64_param_1];
+ld.param.b64 	%rd, [sum_partials_f64_param_0];
+cvta.to.global.u64 	%rd, %rd;
+ld.param.b64 	%rd, [sum_partials_f64_param_2];
+cvta.to.global.u64 	%rd, %rd;
+mov.u32 	%r, %ctaid.x;
+shl.b32 	%r, %r, 8;
+mov.u32 	%r, %tid.x;
+or.b32 	%r, %r, %r;
+cvt.u64.u32 	%rd, %r;
+setp.le.u64 	%p, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b64 	%rd, %rd, 3;
+add.s64 	%rd, %rd, %rd;
+mov.b64 	%rd, 0d0000000000000000;
+mov.b64 	%rd, %rd;
+$L:
+ld.global.nc.b64 	%rd, [%rd];
+add.f64 	%rd, %rd, %rd;
+add.s64 	%rd, %rd, 256;
+add.s64 	%rd, %rd, 2048;
+setp.lt.u64 	%p, %rd, %rd;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+and.b32 	%r, %r, 31;
+shr.u32 	%r, %r, 5;
+mov.b32 	%r, 16;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 8;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 4;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+setp.ne.b32 	%p, %r, 0;
+mov.b32 	%r, __shared_mem_45c7202abc94dbd3_718c9fdd7eb91b55;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+add.f64 	%rd, %rd, %rd;
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+st.shared.b64 	[%r], %rd;
+$L:
+ld.param.b64 	%rd, [sum_partials_f64_param_3];
+bar.sync 	0;
+setp.ne.b32 	%p, %r, 0;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+setp.gt.u32 	%p, %r, 7;
+mov.b64 	%rd, 0d0000000000000000;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+shl.b32 	%r, %r, 3;
+add.s32 	%r, %r, %r;
+ld.shared.b64 	%rd, [%r];
+$L:
+mov.b32 	%r, 4;
+mov.b32 	%r, -1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 2;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+mov.b32 	%r, 1;
+{ .reg .b32 lo; .reg .b32 hi; mov.b64 {lo, hi}, %rd; shfl.sync.bfly.b32 lo, lo, %r, 31, %r; shfl.sync.bfly.b32 hi, hi, %r, 31, %r; mov.b64 %rd, {lo, hi}; }
+add.f64 	%rd, %rd, %rd;
+$L:
+cvt.u32.u64 	%r, %rd;
+setp.ne.b32 	%p, %r, 0;
+setp.eq.b64 	%p, %rd, 0;
+or.pred 	%p, %p, %p;
+@%p bra 	$L;
+bra.uni 	$L;
+$L:
+st.global.b64 	[%rd], %rd;
+$L:
+ret;
+}

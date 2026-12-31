@@ -1,0 +1,254 @@
+axpy f32
+class        oxide   nvcc
+global_ld        2      2
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      1
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           41     20
+
+axpy f64
+class        oxide   nvcc
+global_ld        2      2
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      1
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           41     20
+
+copy f32
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           38     17
+
+copy f64
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           38     17
+
+dot_partials f32
+class        oxide   nvcc
+global_ld       26     74
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        1      1
+shared_st        1      1
+shfl             8      8
+fma             13     37
+fmul_fadd        8      8
+int_ops         44     60
+bra_cond        10     14
+bra_uncond      11      1
+barriers         1      1
+total          144    225
+
+dot_partials f64
+class        oxide   nvcc
+global_ld       26     74
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        1      1
+shared_st        1      1
+shfl             0     16
+fma             13     37
+fmul_fadd        8      8
+int_ops         44     60
+bra_cond        10     14
+bra_uncond      11      1
+barriers         1      1
+total          146    249
+
+dot_partials_unchecked f32
+class        oxide   nvcc
+global_ld       26      0
+global_st        1      0
+local_ld         0      0
+local_st         0      0
+shared_ld        1      0
+shared_st        1      0
+shfl             8      0
+fma             13      0
+fmul_fadd        8      0
+int_ops         44      0
+bra_cond        10      0
+bra_uncond      11      0
+barriers         1      0
+total          144      0
+
+dot_partials_unchecked f64
+class        oxide   nvcc
+global_ld       26      0
+global_st        1      0
+local_ld         0      0
+local_st         0      0
+shared_ld        1      0
+shared_st        1      0
+shfl             0      0
+fma             13      0
+fmul_fadd        8      0
+int_ops         44      0
+bra_cond        10      0
+bra_uncond      11      0
+barriers         1      0
+total          146      0
+
+laplace5 f32
+class        oxide   nvcc
+global_ld        5      5
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      0
+fmul_fadd        1      2
+int_ops         33     22
+bra_cond         8      5
+bra_uncond       8      0
+barriers         0      0
+total           86     56
+
+laplace5 f64
+class        oxide   nvcc
+global_ld        5      5
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      0
+fmul_fadd        1      2
+int_ops         33     22
+bra_cond         8      5
+bra_uncond       8      0
+barriers         0      0
+total           86     56
+
+spmv_csr f32
+class        oxide   nvcc
+global_ld        5     89
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             5      5
+fma              1     29
+fmul_fadd        5      5
+int_ops         28    211
+bra_cond         4     11
+bra_uncond       4      0
+barriers         0      0
+total           80    370
+
+spmv_csr f64
+class        oxide   nvcc
+global_ld        5     89
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0     10
+fma              1     29
+fmul_fadd        5      5
+int_ops         29    240
+bra_cond         4     11
+bra_uncond       4      0
+barriers         0      0
+total           82    414
+
+sum_partials f32
+class        oxide   nvcc
+global_ld        1     29
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        1      1
+shared_st        1      1
+shfl             8      8
+fma              0      0
+fmul_fadd        9     37
+int_ops         21    119
+bra_cond         6     13
+bra_uncond       6      0
+barriers         1      1
+total           71    224
+
+sum_partials f64
+class        oxide   nvcc
+global_ld        1     29
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        1      1
+shared_st        1      1
+shfl             0     16
+fma              0      0
+fmul_fadd        9     37
+int_ops         21    119
+bra_cond         6     13
+bra_uncond       6      0
+barriers         1      1
+total           73    248
+
+module-wide totals
+class        oxide   nvcc
+global_ld      132    400
+global_st       14     12
+local_ld         0      0
+local_st         0      0
+shared_ld        8      4
+shared_st        8      4
+shfl            47     63
+fma            114    134
+fmul_fadd      100    104
+int_ops        578    873
+bra_cond       124     90
+bra_uncond     132      2
+barriers         8      4
+total         1883   1916

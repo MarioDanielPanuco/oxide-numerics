@@ -1,0 +1,142 @@
+code for sm_120a
+.target	sm_120a
+Function : copy_f64
+.headerflags	@"EF_CUDA_ACCELERATORS EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+LDC R, c[0x0][0x37c] ;
+S2R R, SR_TID.X ;
+S2UR UR, SR_CTAID.X ;
+LDCU UR, c[0x0][0x390] ;
+LDC R, c[0x0][0x360] ;
+IMAD R, R, UR, R ;
+ISETP.GE.U32.AND P, PT, R, UR, PT ;
+@P EXIT ;
+LDC.64 R, c[0x0][0x380] ;
+LDCU.64 UR, c[0x0][0x358] ;
+LDC.64 R, c[0x0][0x388] ;
+IMAD.WIDE.U32 R, R, 0x8, R ;
+LDG.E.64.CONSTANT R, desc[UR][R.64] ;
+IMAD.WIDE.U32 R, R, 0x8, R ;
+STG.E.64 desc[UR][R.64], R ;
+EXIT ;
+BRA 0x100;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+..........
+Function : copy_f32
+.headerflags	@"EF_CUDA_ACCELERATORS EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+LDC R, c[0x0][0x37c] ;
+S2R R, SR_TID.X ;
+S2UR UR, SR_CTAID.X ;
+LDCU UR, c[0x0][0x390] ;
+LDC R, c[0x0][0x360] ;
+IMAD R, R, UR, R ;
+ISETP.GE.U32.AND P, PT, R, UR, PT ;
+@P EXIT ;
+LDC.64 R, c[0x0][0x380] ;
+LDCU.64 UR, c[0x0][0x358] ;
+LDC.64 R, c[0x0][0x388] ;
+IMAD.WIDE.U32 R, R, 0x4, R ;
+LDG.E.CONSTANT R, desc[UR][R.64] ;
+IMAD.WIDE.U32 R, R, 0x4, R ;
+STG.E desc[UR][R.64], R ;
+EXIT ;
+BRA 0x100;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+..........
+Function : axpy_f64
+.headerflags	@"EF_CUDA_ACCELERATORS EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+LDC R, c[0x0][0x37c] ;
+S2R R, SR_TID.X ;
+S2UR UR, SR_CTAID.X ;
+LDCU UR, c[0x0][0x398] ;
+LDC R, c[0x0][0x360] ;
+IMAD R, R, UR, R ;
+ISETP.GE.U32.AND P, PT, R, UR, PT ;
+@P EXIT ;
+LDC.64 R, c[0x0][0x388] ;
+LDCU.64 UR, c[0x0][0x358] ;
+LDC.64 R, c[0x0][0x390] ;
+LDC.64 R, c[0x0][0x380] ;
+IMAD.WIDE.U32 R, R, 0x8, R ;
+LDG.E.64.CONSTANT R, desc[UR][R.64] ;
+IMAD.WIDE.U32 R, R, 0x8, R ;
+LDG.E.64 R, desc[UR][R.64] ;
+DFMA R, R, R, R ;
+STG.E.64 desc[UR][R.64], R ;
+EXIT ;
+BRA 0x130;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+..........
+Function : axpy_f32
+.headerflags	@"EF_CUDA_ACCELERATORS EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+LDC R, c[0x0][0x37c] ;
+S2R R, SR_TID.X ;
+S2UR UR, SR_CTAID.X ;
+LDCU UR, c[0x0][0x398] ;
+LDC R, c[0x0][0x360] ;
+IMAD R, R, UR, R ;
+ISETP.GE.U32.AND P, PT, R, UR, PT ;
+@P EXIT ;
+LDC.64 R, c[0x0][0x388] ;
+LDCU.64 UR, c[0x0][0x358] ;
+LDCU UR, c[0x0][0x380] ;
+LDC.64 R, c[0x0][0x390] ;
+IMAD.WIDE.U32 R, R, 0x4, R ;
+LDG.E.CONSTANT R, desc[UR][R.64] ;
+IMAD.WIDE.U32 R, R, 0x4, R ;
+LDG.E R, desc[UR][R.64] ;
+FFMA R, R, UR, R ;
+STG.E desc[UR][R.64], R ;
+EXIT ;
+BRA 0x130;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+NOP;
+..........

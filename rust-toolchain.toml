@@ -1,0 +1,13 @@
+# Lockstep with cuda-oxide/rust-toolchain.toml upstream: stable release plus the
+# rustc_private components cargo-oxide needs; -Z flags and #![feature] are
+# unlocked by RUSTC_BOOTSTRAP=1 in .cargo/config.toml, as upstream does.
+[toolchain]
+channel = "1.99.1"
+components = [
+    "rust-src",
+    "rustc-dev",
+    "rust-analyzer",
+    "clippy",
+    "rustfmt",
+    "llvm-tools",
+]

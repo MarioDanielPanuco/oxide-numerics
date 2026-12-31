@@ -1,0 +1,4 @@
+[env]
+# oxnum-real uses core_intrinsics (fma/sqrt in no_std device code) and
+# cargo-oxide passes -Z flags; upstream unlocks both on stable the same way.
+RUSTC_BOOTSTRAP = "1"

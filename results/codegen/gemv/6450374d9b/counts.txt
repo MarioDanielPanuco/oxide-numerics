@@ -1,0 +1,118 @@
+copy f32
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         13      5
+bra_cond         2      1
+bra_uncond       3      0
+barriers         0      0
+total           44     17
+
+copy f64
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         13      5
+bra_cond         2      1
+bra_uncond       3      0
+barriers         0      0
+total           44     17
+
+gemv f32
+class        oxide   nvcc
+global_ld        2     58
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             5      5
+fma              1     29
+fmul_fadd        5      5
+int_ops         29     65
+bra_cond         6     11
+bra_uncond       7      0
+barriers         0      0
+total           85    192
+
+gemv f64
+class        oxide   nvcc
+global_ld        2     58
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0     10
+fma              1     29
+fmul_fadd        5      5
+int_ops         29     65
+bra_cond         6     11
+bra_uncond       7      0
+barriers         0      0
+total           86    207
+
+spmv_csr f32
+class        oxide   nvcc
+global_ld        5     89
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             5      5
+fma              1     29
+fmul_fadd        5      5
+int_ops         31    211
+bra_cond         7     11
+bra_uncond       7      0
+barriers         0      0
+total           95    370
+
+spmv_csr f64
+class        oxide   nvcc
+global_ld        5     89
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0     10
+fma              1     29
+fmul_fadd        5      5
+int_ops         32    240
+bra_cond         7     11
+bra_uncond       7      0
+barriers         0      0
+total           97    414
+
+module-wide totals
+class        oxide   nvcc
+global_ld       16    296
+global_st        6      6
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl            15     30
+fma              6    116
+fmul_fadd       30     20
+int_ops        186    591
+bra_cond        44     46
+bra_uncond      48      0
+barriers         0      0
+total          593   1217

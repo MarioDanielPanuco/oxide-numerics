@@ -1,0 +1,11 @@
+target/
+.oxide-artifacts/
+*.ll
+*.ptx
+*.cubin
+!results/**
+results/**/*.cubin
+.*.oxide-pipeline.lock
+
+# working plans; not part of the published repository
+docs/superpowers/plans/

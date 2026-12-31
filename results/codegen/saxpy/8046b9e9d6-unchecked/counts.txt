@@ -1,0 +1,84 @@
+copy f32
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           38     17
+
+copy f64
+class        oxide   nvcc
+global_ld        1      1
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              0      0
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           38     17
+
+saxpy f32
+class        oxide   nvcc
+global_ld        2      2
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      1
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           41     20
+
+saxpy f64
+class        oxide   nvcc
+global_ld        2      2
+global_st        1      1
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              1      1
+fmul_fadd        0      0
+int_ops         12      5
+bra_cond         1      1
+bra_uncond       1      0
+barriers         0      0
+total           41     20
+
+module-wide totals
+class        oxide   nvcc
+global_ld        6      6
+global_st        4      4
+local_ld         0      0
+local_st         0      0
+shared_ld        0      0
+shared_st        0      0
+shfl             0      0
+fma              2      2
+fmul_fadd        0      0
+int_ops         48     20
+bra_cond         4      4
+bra_uncond       4      0
+barriers         0      0
+total          158     74

@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["oxnum-real", "oxnum", "common", "saxpy", "reduce", "gemv", "spmv", "cg", "heat"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+cuda-device = { git = "https://github.com/NVlabs/cuda-oxide", rev = "6450374d9" }
+cuda-host   = { git = "https://github.com/NVlabs/cuda-oxide", rev = "6450374d9" }
+cuda-core = { git = "https://github.com/NVlabs/cuda-oxide", rev = "6450374d9" }
+cuda-bindings = { git = "https://github.com/NVlabs/cuda-oxide", rev = "6450374d9" }
+# crates.io on purpose: upstream cuda-core reads bundles through crates.io
+# oxide-artifacts 0.2.1; a git copy of the same version is a second crate to rustc.
+oxide-artifacts = "0.2.1"
+
+# Host tests include N = 512 CG reference runs (common::cg_ref).
+[profile.test]
+opt-level = 3

@@ -1,0 +1,8 @@
+[package]
+name = "oxnum-real"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+cuda-device = { workspace = true }

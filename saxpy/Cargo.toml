@@ -1,0 +1,17 @@
+[package]
+name = "saxpy"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+oxnum-real = { path = "../oxnum-real" }
+oxnum = { path = "../oxnum" }
+common = { path = "../common" }
+cuda-device = { workspace = true }
+cuda-host = { workspace = true }
+cuda-core = { workspace = true }
+oxide-artifacts = { workspace = true }
+
+[build-dependencies]
+common = { path = "../common" }

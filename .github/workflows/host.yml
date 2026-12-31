@@ -1,0 +1,27 @@
+# fmt, clippy and the host unit tests on a machine with no GPU. The rungs
+# themselves (`just check`) need an NVIDIA GPU and are not run here.
+name: host
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      # The `host` shell: Rust 1.99.1 with clippy and rustfmt, clang, just, and
+      # the part of the CUDA toolkit the build reads (nvcc for the rungs' build
+      # scripts, cuda.h and curand.h for bindgen). No driver, no cargo-oxide.
+      - name: fmt, clippy, host tests
+        run: nix develop .#host -c just check-host

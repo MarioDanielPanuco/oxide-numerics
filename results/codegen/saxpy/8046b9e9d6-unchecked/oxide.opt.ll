@@ -1,0 +1,208 @@
+; ModuleID = 'saxpy.linked.ll'
+source_filename = "llvm-link"
+target datalayout = "e-p:64:64:64-p3:32:32:32-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-i128:128:128-f32:32:32-f64:64:64-f128:128:128-v16:16:16-v32:32:32-v64:64:64-v128:128:128-n16:32:64-a:8:8"
+target triple = "nvptx64-nvidia-cuda"
+
+@llvm.used = appending global [4 x ptr] [ptr @copy_TID_0fa21a6eb32b9035a3e4a372c3467f83, ptr @copy_TID_f5b2be821c53715ecf0e0dc449d34310, ptr @saxpy_TID_b53aac328d419b7d8a445b70a6980c02, ptr @saxpy_TID_dd7d1ca5dc6a161fe68d6653b3b75abf], section "llvm.metadata"
+
+; Function Attrs: convergent mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
+define ptx_kernel void @copy_TID_0fa21a6eb32b9035a3e4a372c3467f83(ptr noalias nofree nonnull readonly align 4 captures(none) %v0, i64 %v1, ptr nofree writeonly captures(address_is_null) %v2, i64 %v3) #0 {
+entry:
+  %v2.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #3
+  %v3.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.x() #3
+  %v4.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.tid.x() #3
+  %v9.i.i = zext nneg i32 %v2.i.i to i64
+  %v10.i.i = zext nneg i32 %v3.i.i to i64
+  %v17.i.i = mul nuw nsw i64 %v9.i.i, %v10.i.i
+  %v11.i.i = zext nneg i32 %v4.i.i to i64
+  %v18.i.i = add nuw nsw i64 %v17.i.i, %v11.i.i
+  %v4.i3.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.y() #3
+  %v6.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.y() #3
+  %v5.i.i = icmp eq i32 %v4.i3.i, 1
+  %v7.i.i = icmp eq i32 %v6.i.i, 1
+  %v8.not.not.i.i = and i1 %v5.i.i, %v7.i.i
+  %v13.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.z() #3
+  %v14.i.i = icmp eq i32 %v13.i.i, 1
+  %v15.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.z() #3
+  %v16.i.i = icmp eq i32 %v15.i.i, 1
+  %v17.i4.i = and i1 %v14.i.i, %v16.i.i
+  %.v18.i.i = and i1 %v8.not.not.i.i, %v17.i4.i
+  %v22.i.i = select i1 %.v18.i.i, i64 %v18.i.i, i64 -1
+  %v23.i = icmp ult i64 %v22.i.i, %v3
+  %or.cond1.not.i = select i1 %.v18.i.i, i1 %v23.i, i1 false
+  %v372.i = icmp ne ptr %v2, null
+  %v37.i = select i1 %or.cond1.not.i, i1 %v372.i, i1 false
+  br i1 %v37.i, label %bb2.i, label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copyfEB4_.exit
+
+bb2.i:                                            ; preds = %entry
+  %v19.i = getelementptr inbounds [4 x i8], ptr %v0, i64 %v22.i.i
+  %v26.i = getelementptr inbounds [4 x i8], ptr %v2, i64 %v22.i.i
+  %v20.i = load float, ptr %v19.i, align 4
+  store float %v20.i, ptr %v26.i, align 4
+  br label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copyfEB4_.exit
+
+_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copyfEB4_.exit: ; preds = %entry, %bb2.i
+  ret void
+}
+
+; Function Attrs: convergent mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
+define ptx_kernel void @copy_TID_f5b2be821c53715ecf0e0dc449d34310(ptr noalias nofree nonnull readonly align 8 captures(none) %v0, i64 %v1, ptr nofree writeonly captures(address_is_null) %v2, i64 %v3) #0 {
+entry:
+  %v2.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #3
+  %v3.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.x() #3
+  %v4.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.tid.x() #3
+  %v9.i.i = zext nneg i32 %v2.i.i to i64
+  %v10.i.i = zext nneg i32 %v3.i.i to i64
+  %v17.i.i = mul nuw nsw i64 %v9.i.i, %v10.i.i
+  %v11.i.i = zext nneg i32 %v4.i.i to i64
+  %v18.i.i = add nuw nsw i64 %v17.i.i, %v11.i.i
+  %v4.i3.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.y() #3
+  %v6.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.y() #3
+  %v5.i.i = icmp eq i32 %v4.i3.i, 1
+  %v7.i.i = icmp eq i32 %v6.i.i, 1
+  %v8.not.not.i.i = and i1 %v5.i.i, %v7.i.i
+  %v13.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.z() #3
+  %v14.i.i = icmp eq i32 %v13.i.i, 1
+  %v15.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.z() #3
+  %v16.i.i = icmp eq i32 %v15.i.i, 1
+  %v17.i4.i = and i1 %v14.i.i, %v16.i.i
+  %.v18.i.i = and i1 %v8.not.not.i.i, %v17.i4.i
+  %v22.i.i = select i1 %.v18.i.i, i64 %v18.i.i, i64 -1
+  %v23.i = icmp ult i64 %v22.i.i, %v3
+  %or.cond1.not.i = select i1 %.v18.i.i, i1 %v23.i, i1 false
+  %v372.i = icmp ne ptr %v2, null
+  %v37.i = select i1 %or.cond1.not.i, i1 %v372.i, i1 false
+  br i1 %v37.i, label %bb2.i, label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copydEB4_.exit
+
+bb2.i:                                            ; preds = %entry
+  %v19.i = getelementptr inbounds [8 x i8], ptr %v0, i64 %v22.i.i
+  %v26.i = getelementptr inbounds [8 x i8], ptr %v2, i64 %v22.i.i
+  %v20.i = load double, ptr %v19.i, align 8
+  store double %v20.i, ptr %v26.i, align 8
+  br label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copydEB4_.exit
+
+_RINvNtCs6ubto1L9jEn_5saxpy7kernels4copydEB4_.exit: ; preds = %entry, %bb2.i
+  ret void
+}
+
+; Function Attrs: convergent mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
+define ptx_kernel void @saxpy_TID_b53aac328d419b7d8a445b70a6980c02(double %v0, ptr noalias nofree nonnull readonly align 8 captures(none) %v1, i64 %v2, ptr nofree captures(address_is_null) %v3, i64 %v4) #0 {
+entry:
+  %v2.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #3
+  %v3.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.x() #3
+  %v4.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.tid.x() #3
+  %v9.i.i = zext nneg i32 %v2.i.i to i64
+  %v10.i.i = zext nneg i32 %v3.i.i to i64
+  %v17.i.i = mul nuw nsw i64 %v9.i.i, %v10.i.i
+  %v11.i.i = zext nneg i32 %v4.i.i to i64
+  %v18.i.i = add nuw nsw i64 %v17.i.i, %v11.i.i
+  %v4.i3.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.y() #3
+  %v6.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.y() #3
+  %v5.i.i = icmp eq i32 %v4.i3.i, 1
+  %v7.i.i = icmp eq i32 %v6.i.i, 1
+  %v8.not.not.i.i = and i1 %v5.i.i, %v7.i.i
+  %v13.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.z() #3
+  %v14.i.i = icmp eq i32 %v13.i.i, 1
+  %v15.i.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.z() #3
+  %v16.i.i = icmp eq i32 %v15.i.i, 1
+  %v17.i4.i = and i1 %v14.i.i, %v16.i.i
+  %.v18.i.i = and i1 %v8.not.not.i.i, %v17.i4.i
+  %v22.i.i = select i1 %.v18.i.i, i64 %v18.i.i, i64 -1
+  %v27.i = icmp ult i64 %v22.i.i, %v4
+  %or.cond1.not.i = select i1 %.v18.i.i, i1 %v27.i, i1 false
+  %v412.i = icmp ne ptr %v3, null
+  %v41.i = select i1 %or.cond1.not.i, i1 %v412.i, i1 false
+  br i1 %v41.i, label %bb2.i, label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpydEB4_.exit
+
+bb2.i:                                            ; preds = %entry
+  %v21.i = getelementptr inbounds [8 x i8], ptr %v1, i64 %v22.i.i
+  %v30.i = getelementptr inbounds [8 x i8], ptr %v3, i64 %v22.i.i
+  %v22.i = load double, ptr %v21.i, align 8
+  %v23.i = load double, ptr %v30.i, align 8
+  %0 = tail call double @llvm.fma.f64(double %v0, double %v22.i, double %v23.i)
+  store double %0, ptr %v30.i, align 8
+  br label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpydEB4_.exit
+
+_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpydEB4_.exit: ; preds = %entry, %bb2.i
+  ret void
+}
+
+; Function Attrs: convergent mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
+define ptx_kernel void @saxpy_TID_dd7d1ca5dc6a161fe68d6653b3b75abf(float %v0, ptr noalias nofree nonnull readonly align 4 captures(none) %v1, i64 %v2, ptr nofree captures(address_is_null) %v3, i64 %v4) #0 {
+entry:
+  %v2.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #3
+  %v3.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.x() #3
+  %v4.i = tail call i32 @llvm.nvvm.read.ptx.sreg.tid.x() #3
+  %v9.i = zext nneg i32 %v2.i to i64
+  %v10.i = zext nneg i32 %v3.i to i64
+  %v17.i = mul nuw nsw i64 %v9.i, %v10.i
+  %v11.i = zext nneg i32 %v4.i to i64
+  %v18.i = add nuw nsw i64 %v17.i, %v11.i
+  %v4.i2 = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.y() #3
+  %v6.i3 = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.y() #3
+  %v5.i = icmp eq i32 %v4.i2, 1
+  %v7.i = icmp eq i32 %v6.i3, 1
+  %v8.not.not.i = and i1 %v5.i, %v7.i
+  %v13.i = tail call i32 @llvm.nvvm.read.ptx.sreg.ntid.z() #3
+  %v14.i = icmp eq i32 %v13.i, 1
+  %v15.i = tail call i32 @llvm.nvvm.read.ptx.sreg.nctaid.z() #3
+  %v16.i = icmp eq i32 %v15.i, 1
+  %v17.i4 = and i1 %v14.i, %v16.i
+  %.v18.i = and i1 %v8.not.not.i, %v17.i4
+  %v22.i1 = select i1 %.v18.i, i64 %v18.i, i64 -1
+  %v27.i = icmp ult i64 %v22.i1, %v4
+  %or.cond1.not.i = select i1 %.v18.i, i1 %v27.i, i1 false
+  %v412.i = icmp ne ptr %v3, null
+  %v41.i = select i1 %or.cond1.not.i, i1 %v412.i, i1 false
+  br i1 %v41.i, label %bb2.i, label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpyfEB4_.exit
+
+bb2.i:                                            ; preds = %entry
+  %v21.i = getelementptr inbounds [4 x i8], ptr %v1, i64 %v22.i1
+  %v30.i = getelementptr inbounds [4 x i8], ptr %v3, i64 %v22.i1
+  %v22.i = load float, ptr %v21.i, align 4
+  %v23.i = load float, ptr %v30.i, align 4
+  %0 = tail call float @llvm.fma.f32(float %v0, float %v22.i, float %v23.i)
+  store float %0, ptr %v30.i, align 4
+  br label %_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpyfEB4_.exit
+
+_RINvNtCs6ubto1L9jEn_5saxpy7kernels5saxpyfEB4_.exit: ; preds = %entry, %bb2.i
+  ret void
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 0, 2147483647) i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 1, 1025) i32 @llvm.nvvm.read.ptx.sreg.ntid.x() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 0, 1024) i32 @llvm.nvvm.read.ptx.sreg.tid.x() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 1, 1025) i32 @llvm.nvvm.read.ptx.sreg.ntid.y() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 1, 65536) i32 @llvm.nvvm.read.ptx.sreg.nctaid.y() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 1, 65) i32 @llvm.nvvm.read.ptx.sreg.ntid.z() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 1, 65536) i32 @llvm.nvvm.read.ptx.sreg.nctaid.z() #1
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.fma.f32(float, float, float) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.fma.f64(double, double, double) #2
+
+attributes #0 = { convergent mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) "target-cpu"="sm_120a" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) "target-cpu"="sm_120a" }
+attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #3 = { convergent }
+
+!llvm.ident = !{!0}
+!nvvmir.version = !{!1}
+
+!0 = !{!"clang version 3.8.0 (tags/RELEASE_380/final)"}
+!1 = !{i32 2, i32 0}

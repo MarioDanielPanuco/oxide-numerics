@@ -1,0 +1,10 @@
+[package]
+name = "common"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+cuda-core = { workspace = true }
+oxnum-real = { path = "../oxnum-real" }
+oxnum = { path = "../oxnum" }
